@@ -173,6 +173,7 @@ sections:
         repo: "js2264/chromosomix"
         docs: "https://doc.chromosomix.app/"
         app: "https://chromosomix.app/"
+        paper: "10.64898/2026.12.03.771293"
 
   - id: "coverage"
     title: "Coverage & sequence features"

@@ -19,6 +19,19 @@
 #   pdf, supp  files in static/papers/pdfs/ (the build warns if missing)
 
 papers:
+  - id: "serizay_biorxiv_2026"
+    title: "Chromosomix integrates exploration and analysis of multi-dimensional chromatin data in the web browser"
+    authors: "Serizay, Perrot, Marbouty, and Koszul"
+    journal: "bioRxiv"
+    year: 2026
+    date: "2026-12-07"
+    doi: "10.64898/2026.12.03.771293"
+    type: "preprint"
+    topics: ["3D genome"]
+    abstract: >-
+      Understanding genome regulation requires analyzing epigenomic tracks, chromatin contact maps and three-dimensional models together. Chromosomix is a web-based genome browser that reads these data in place, across formats, without installation or servers, and shows them on one coordinate system, from whole genomes to kilobase bins. Over 30 analyses run in the browser or from the command line, reproduce the results of established tools and process billion-contact maps within minutes.
+
+
   - id: "villain_biorxiv_2026"
     title: "Chromatin is dispensable for bacterial life"
     authors: "Villain, Hocher, Serizay, Whilding, Montoya, Shliaha, et al."
