@@ -10,8 +10,9 @@
 # `authors` below.
 #
 # Optional fields used by the filters on the Papers page:
-#   type     research (default) | review | commentary | preprint
-#            research and review count as "Peer-reviewed";
+#   type     research (default) | review | commentary | preprint | in press
+#            research, review and in press count as "Peer-reviewed"; an
+#            in-press paper has no `date` yet, and its `doi` is its preprint's
 #   field    methods | biology; defaults to methods when a package in
 #            data/software.yaml cites this paper's DOI, biology otherwise
 #   topics   list of topics, each becoming a filter (e.g. ["3D genome"])
@@ -19,6 +20,19 @@
 #   pdf, supp  files in static/papers/pdfs/ (the build warns if missing)
 
 papers:
+  - id: "borman_biorxiv_2025"
+    title: "Orchestrating Microbiome Analysis with Bioconductor"
+    authors: "Borman, Benedetti, Muluh, Raulo, Valderrama, Sannikov, et al."
+    journal: "Nature Communications"
+    year: 2027
+    # Accepted: the DOI is the preprint's until the paper is out
+    doi: "10.1101/2025.10.29.685036"
+    type: "in press"
+    field: "methods"
+    abstract: >-
+      The expansion of microbiome research has led to the accumulation of interlinked datasets encompassing versatile taxonomic and functional assays. The analysis of increasingly large and heterogeneous multi-modal microbiome data would benefit from unified approaches supporting the design of modular data science workflows through interoperable methods. The Bioconductor project has recently developed an optimized statistical programming framework for multi-assay data integration. Building on this foundation, we introduce a community-developed open source ecosystem for microbiome data science. In contrast to the previous alternatives, the methodology is specifically designed to support joint analysis of hierarchical, interlinked, and heterogeneous multi-table datasets that are increasingly common in modern microbiome research. This data science ecosystem encompasses open data, methods, tutorials, and an active online community. These resources support standardized and reproducible data wrangling, joint analysis, and reporting. We have detailed the functionality and usage in the online book https://microbiome.github.io/OMA , which offers guidance for prospective users and contributors.
+
+
   - id: "serizay_biorxiv_2026"
     title: "Chromosomix integrates exploration and analysis of multi-dimensional chromatin data in the web browser"
     authors: "Serizay, Perrot, Marbouty, and Koszul"
@@ -100,19 +114,6 @@ papers:
     abstract:
       Fluid mobilization on epithelia is ensured by the motile cilia of differentiated multiciliated cells (MCCs). Key transcriptional regulators of motile ciliogenesis include CCNO, MCIDAS, RFXs, and the transcription factor FOXJ1, whose precise role in humans remains unclear. We show that, unlike CCNO and MCIDAS, FOXJ1 expression persists in well-differentiated human airway epithelial cells (hAECs), suggesting functions beyond cilia initiation. ChIP-seq in hAECs allowed us to refine the consensus target motifs of FOXJ1 and RFXs, as well as their close proximity, which strongly suggests functional cooperation within a transcriptional complex. By combining ChIP-seq in normal cells with RNAseq from patients with FOXJ1-related primary ciliary dyskinesia (PCD), we identified 683 direct FOXJ1 target genes. Among these, 89 MCC-enriched genes—particularly those encoding axonemal proteins such as microtubule-inner proteins (MIPs) and dynein arm docking components—were downregulated in FOXJ1-deficient cells. Collectively, these findings provide new insights into how FOXJ1 contributes to human motile ciliogenesis, and reveal a potential role for FOXJ1 in maintaining MCCs differentiation and ciliary function by sustaining the expression of ciliary proteins, particularly those in direct contact with axonemal tubulin.
 
-
-
-  - id: "borman_biorxiv_2025"
-    title: "Orchestrating Microbiome Analysis with Bioconductor"
-    authors: "Borman, Benedetti, Muluh, Raulo, Valderrama, Sannikov, et al."
-    journal: "bioRxiv"
-    year: 2025
-    date: "2025-10-30"
-    doi: "10.1101/2025.10.29.685036"
-    type: "preprint"
-    field: "methods"
-    abstract: >-
-      The expansion of microbiome research has led to the accumulation of interlinked datasets encompassing versatile taxonomic and functional assays. The analysis of increasingly large and heterogeneous multi-modal microbiome data would benefit from unified approaches supporting the design of modular data science workflows through interoperable methods. The Bioconductor project has recently developed an optimized statistical programming framework for multi-assay data integration. Building on this foundation, we introduce a community-developed open source ecosystem for microbiome data science. In contrast to the previous alternatives, the methodology is specifically designed to support joint analysis of hierarchical, interlinked, and heterogeneous multi-table datasets that are increasingly common in modern microbiome research. This data science ecosystem encompasses open data, methods, tutorials, and an active online community. These resources support standardized and reproducible data wrangling, joint analysis, and reporting. We have detailed the functionality and usage in the online book https://microbiome.github.io/OMA , which offers guidance for prospective users and contributors.
 
 
   - id: "serizay_biorxiv_2025"

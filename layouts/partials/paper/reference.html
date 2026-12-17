@@ -17,9 +17,12 @@
 {{- if or (gt (len $d.authors) 6) $d.others }}{{ $authors = printf "%s, et al" $authors }}{{ end -}}
 {{- $title := $p.title -}}
 {{- if not (findRE `[.?!]$` $title) }}{{ $title = printf "%s." $title }}{{ end -}}
+{{- $inPress := eq $p.type "in press" -}}
 {{- $where := printf "%v" $p.year -}}
+{{- if $inPress }}{{ $where = printf "In press, %v" $p.year }}{{ end -}}
 {{- with $d.volume }}{{ $where = printf "%s;%s" $where . }}{{ with $d.issue }}{{ $where = printf "%s(%s)" $where . }}{{ end }}{{ end -}}
 {{- with $d.pages }}{{ $where = printf "%s:%s" $where . }}{{ end -}}
 {{- $html := printf "%s. %s <em>%s</em>. %s." (htmlEscape $authors) (htmlEscape $title) (htmlEscape $p.journal) $where -}}
-{{- with $p.doi }}{{ $html = printf `%s doi:<a href="https://doi.org/%s">%s</a>` $html . . }}{{ end -}}
+{{- /* An in-press paper's DOI is its preprint's */ -}}
+{{- with $p.doi }}{{ $html = printf `%s %sdoi:<a href="https://doi.org/%s">%s</a>` $html (cond $inPress "Preprint " "") . . }}{{ end -}}
 {{- return (safeHTML $html) -}}

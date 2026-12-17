@@ -1,6 +1,14 @@
+# Books listed on the Books page (rendered by layouts/partials/books.html).
+#
+#   short   short name, the label of the book's chip on its paper's card (Papers page)
+#   role    optional badge for a book written with others (e.g. "Contributor")
+#   paper   DOI of the book's paper: the "Paper" button here, and the paper's card
+#           and page in data/papers.yaml get a "Book" badge and a link to the book
+
 books:
   - id: "2024_ohca"
     title: "Orchestrating Hi-C analysis with Bioconductor"
+    short: "OHCA"
     edition: "Online book"
     date: 2024-08-22
     url: "https://jserizay.com/OHCA/docs/devel/"
@@ -9,3 +17,16 @@ books:
     bioconductor: "https://bioconductor.org/books/release/OHCA/"
     repo: "js2264/OHCA"
     paper: "10.1038/s41467-024-44761-x"
+
+  - id: "2026_oma"
+    title: "Orchestrating Microbiome Analysis with Bioconductor"
+    short: "OMA"
+    edition: "Online book"
+    role: "Contributor"
+    date: 2026-04-28  # first Bioconductor release (3.23)
+    url: "https://microbiome.github.io/OMA/"
+    cover: "book_covers/2026_oma.png"
+    description: "Free online book on microbiome data science with R and Bioconductor, built on the TreeSummarizedExperiment data container: importing and wrangling data, quality control and preprocessing, diversity and community similarity, association analyses, and multi-omics integration. A community project of the OMA consortium, built with BiocBook."
+    bioconductor: "https://bioconductor.org/books/release/OMA/"
+    repo: "microbiome/OMA"
+    paper: "10.1101/2025.10.29.685036"  # the preprint, until the Nature Communications DOI

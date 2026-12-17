@@ -15,6 +15,7 @@
       </h2>
       <p class="book__meta">
         {{- with $book.edition }}<span class="cx-badge cx-badge--plain">{{ . }}</span>{{ end }}
+        {{- with $book.role }}<span class="cx-badge cx-badge--plain">{{ . }}</span>{{ end }}
         <span>{{ partial "chromokit/icon.html" "calendar" }}{{ (time $book.date).Format "January 2006" }}</span>
       </p>
 

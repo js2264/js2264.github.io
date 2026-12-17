@@ -22,5 +22,6 @@
 {{- with $d.volume }}{{ $lines = $lines | append (printf $field "volume" .) }}{{ end -}}
 {{- with $d.issue }}{{ $lines = $lines | append (printf $field "number" .) }}{{ end -}}
 {{- with $d.pages }}{{ $lines = $lines | append (printf $field "pages" (replace . "-" "--")) }}{{ end -}}
+{{- if eq $p.type "in press" }}{{ $lines = $lines | append (printf $field "note" "In press") }}{{ end -}}
 {{- with $p.doi }}{{ $lines = $lines | append (printf $field "doi" .) (printf $field "url" (printf "https://doi.org/%s" .)) }}{{ end -}}
 {{- return printf "@article{%s,\n%s\n}\n" $p.id (delimit $lines ",\n") -}}

@@ -7,12 +7,17 @@
 {{- $topics := slice }}
 {{- range $.Site.Data.papers.papers }}
   {{- $packages := slice }}
-  {{- with .doi }}{{ $packages = where $software "paper" . }}{{ end }}
+  {{- $books := slice }}
+  {{- with .doi }}
+    {{- $packages = where $software "paper" . }}
+    {{- $books = where $.Site.Data.books.books "paper" . }}
+  {{- end }}
   {{- $type := .type | default "research" }}
   {{- $tags := slice (.field | default (cond (gt (len $packages) 0) "methods" "biology")) }}
-  {{- if in (slice "research" "review") $type }}{{ $tags = $tags | append "peer-reviewed" }}{{ end }}
+  {{- if in (slice "research" "review" "in press") $type }}{{ $tags = $tags | append "peer-reviewed" }}{{ end }}
   {{- if in (slice "review" "commentary") $type }}{{ $tags = $tags | append "review" }}{{ end }}
   {{- if eq $type "preprint" }}{{ $tags = $tags | append "preprint" }}{{ end }}
+  {{- if $books }}{{ $tags = $tags | append "book" }}{{ end }}
   {{- range .topics }}
     {{- $tags = $tags | append (anchorize .) }}
     {{- $topics = $topics | append . }}
@@ -24,7 +29,7 @@
       {{- end }}
     {{- end }}
   {{- end }}
-  {{- $entries = $entries | append (dict "paper" . "type" $type "tags" $tags "packages" $packages) }}
+  {{- $entries = $entries | append (dict "paper" . "type" $type "tags" $tags "packages" $packages "books" $books) }}
 {{- end }}
 
 {{- /* Filter chips, skipping those that would match no paper */}}
@@ -34,6 +39,7 @@
   (dict "key" "peer-reviewed" "label" "Peer-reviewed")
   (dict "key" "review" "label" "Reviews")
   (dict "key" "preprint" "label" "Preprints")
+  (dict "key" "book" "label" "Books")
 }}
 {{- range uniq $topics }}{{ $candidates = $candidates | append (dict "key" (anchorize .) "label" .) }}{{ end }}
 {{- $filters := slice }}
@@ -77,6 +83,7 @@
     <h2 class="year-rail__label">{{ $year }}</h2>
     <div class="year-rail__items paper-grid">
       {{- range where $entries "paper.year" $year }}
+      {{- $entry := . }}
       {{- $paper := .paper }}
       {{- $page := site.GetPage (printf "/papers/%s" $paper.id) }}
       <article class="cx-card paper" data-tags="{{ delimit .tags " " }}">
@@ -90,13 +97,17 @@
         <p class="paper__meta">
           <em class="paper__journal">{{ $paper.journal }}</em>
           {{- if ne .type "research" }}<span class="cx-badge cx-badge--plain paper__type">{{ humanize .type }}</span>{{ end }}
+          {{- if .books }}<span class="cx-badge cx-badge--plain paper__type">Book</span>{{ end }}
         </p>
         <p class="paper__links">
-          {{- with $paper.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">DOI</a>{{ end }}
+          {{- /* An in-press paper's DOI is its preprint's */}}
+          {{- with $paper.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ cond (eq $entry.type "in press") "Preprint" "DOI" }}</a>{{ end }}
           {{- with $paper.pdf }}<a href="{{ printf "papers/pdfs/%s" . | relURL }}" target="_blank">PDF</a>{{ end }}
           {{- with $paper.supp }}<a href="{{ printf "papers/pdfs/%s" . | relURL }}" target="_blank">Supplementary</a>{{ end }}
           <a href="{{ $page.RelPermalink }}#cite">Cite</a>
-          {{- range .packages }}<a class="cx-chip" href="{{ printf "software/#%s" (.name | anchorize) | relURL }}" title="{{ .name }} on the Software page">{{ partial "chromokit/icon.html" "package" }}{{ .name }}</a>{{ end }}
+          {{- range .books }}<a class="cx-chip" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .title }}, the online book">{{ partial "chromokit/icon.html" "book-open" }}{{ .short | default .title }}</a>{{ end }}
+          {{- /* A book that is also a Bioconductor package shows once, as the book */}}
+          {{- range .packages }}{{ if not (and $entry.books (eq .bioc "book")) }}<a class="cx-chip" href="{{ printf "software/#%s" (.name | anchorize) | relURL }}" title="{{ .name }} on the Software page">{{ partial "chromokit/icon.html" "package" }}{{ .name }}</a>{{ end }}{{ end }}
         </p>
       </article>
       {{- end }}

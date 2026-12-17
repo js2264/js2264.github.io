@@ -11,6 +11,7 @@
       equal     true when some authors contributed equally
       volume, issue, pages
       packages  the packages of data/software.yaml that cite this paper's DOI
+      books     the books of data/books.yaml whose paper this is (same DOI)
       page      the paper's page (/papers/<id>/)
 */ -}}
 {{- $id := . -}}
@@ -46,6 +47,7 @@
 {{- $software := slice -}}
 {{- range site.Data.software.sections }}{{ range .packages }}{{ $software = $software | append . }}{{ end }}{{ end -}}
 {{- $packages := cond (isset $paper "doi") (where $software "paper" $paper.doi) slice -}}
+{{- $books := cond (isset $paper "doi") (where site.Data.books.books "paper" $paper.doi) slice -}}
 
 {{- return dict
   "paper" $paper
@@ -57,5 +59,6 @@
   "issue" (cond (isset ($record | default dict) "issue") (index ($record | default dict) "issue") "")
   "pages" $pages
   "packages" $packages
+  "books" $books
   "page" (site.GetPage (printf "/papers/%s" $id))
 -}}

@@ -25,12 +25,15 @@
   <p class="paper-page__meta">
     <em>{{ $p.journal }}</em>
     {{- with $d.volume }}<span>{{ . }}{{ with $d.issue }}({{ . }}){{ end }}{{ with $d.pages }}: {{ . }}{{ end }}</span>{{ end }}
-    <span>{{ partial "chromokit/icon.html" "calendar" }}{{ (time $p.date).Format "2 January 2006" }}</span>
+    {{- with $p.date }}<span>{{ partial "chromokit/icon.html" "calendar" }}{{ (time .).Format "2 January 2006" }}</span>{{ end }}
     {{- if ne $type "research" }}<span class="cx-badge cx-badge--plain">{{ humanize $type }}</span>{{ end }}
+    {{- if $d.books }}<span class="cx-badge cx-badge--plain">Book</span>{{ end }}
   </p>
 
   <p class="paper-page__actions">
-    {{- with $p.doi }}<a class="cx-button cx-button--filled" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ partial "chromokit/icon.html" "external-link" }}Read it (DOI)</a>{{ end }}
+    {{- /* An in-press paper's DOI is its preprint's */}}
+    {{- with $p.doi }}<a class="cx-button cx-button--filled" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ partial "chromokit/icon.html" "external-link" }}{{ cond (eq $type "in press") "Read the preprint" "Read it (DOI)" }}</a>{{ end }}
+    {{- range $d.books }}<a class="cx-button" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .title }}">{{ partial "chromokit/icon.html" "book-open" }}Read the book ({{ .short | default "online" }})</a>{{ end }}
     {{- with $p.pdf }}<a class="cx-button" href="{{ printf "papers/pdfs/%s" . | relURL }}" target="_blank">{{ partial "chromokit/icon.html" "file-text" }}PDF</a>{{ end }}
     {{- with $p.supp }}<a class="cx-button" href="{{ printf "papers/pdfs/%s" . | relURL }}" target="_blank">{{ partial "chromokit/icon.html" "file-text" }}Supplementary</a>{{ end }}
     <a class="cx-button" href="#cite">{{ partial "chromokit/icon.html" "braces" }}Cite</a>
@@ -82,10 +85,10 @@
   "headline" $p.title
   "name" $p.title
   "author" $authors
-  "datePublished" $p.date
   "isPartOf" $periodical
   "inLanguage" ($p.lang | default "en")
 -}}
+{{- with $p.date }}{{ $article = merge $article (dict "datePublished" .) }}{{ end -}}
 {{- with $p.doi }}{{ $article = merge $article (dict "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .) "sameAs" (printf "https://doi.org/%s" .)) }}{{ end -}}
 {{- with $p.abstract }}{{ $article = merge $article (dict "abstract" .) }}{{ end -}}
 {{- with $p.topics }}{{ $article = merge $article (dict "keywords" .) }}{{ end -}}

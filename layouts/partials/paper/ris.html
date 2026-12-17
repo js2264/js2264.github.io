@@ -15,6 +15,7 @@
   {{- $lines = $lines | append (printf "SP  - %s" (index $range 0)) -}}
   {{- if gt (len $range) 1 }}{{ $lines = $lines | append (printf "EP  - %s" (index $range 1)) }}{{ end -}}
 {{- end -}}
+{{- if eq $p.type "in press" }}{{ $lines = $lines | append "N1  - In press" }}{{ end -}}
 {{- with $p.doi }}{{ $lines = $lines | append (printf "DO  - %s" .) (printf "UR  - https://doi.org/%s" .) }}{{ end -}}
 {{- with $p.abstract }}{{ $lines = $lines | append (printf "AB  - %s" .) }}{{ end -}}
 {{- with $p.lang }}{{ $lines = $lines | append (printf "LA  - %s" .) }}{{ end -}}
